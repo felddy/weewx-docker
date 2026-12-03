@@ -165,7 +165,7 @@ output in the container logs:
 ## Installing WeeWX Extensions ##
 
 If arguments are passed to the container, they are forwarded on to the
-[`weectl`](https://weewx.com/docs/5.5/utilities/weectl-about/) command.  This
+[`weectl`](https://weewx.com/docs/5.6/utilities/weectl-about/) command.  This
 can be used to install extensions:
 
 ```console
@@ -212,8 +212,8 @@ release is pinned in that tag's
 | Image:tag | Description |
 | --------- | ----------- |
 | `ghcr.io/felddy/weewx:5` | The most recent image matching the major version number.  Most users will use this tag. |
-| `ghcr.io/felddy/weewx:5.5` | The most recent image matching the major and minor version numbers. |
-| `ghcr.io/felddy/weewx:5.5.9` | An exact image version. |
+| `ghcr.io/felddy/weewx:5.6` | The most recent image matching the major and minor version numbers. |
+| `ghcr.io/felddy/weewx:5.6.0` | An exact image version. |
 
 See the [packages page](https://github.com/felddy/weewx-docker/pkgs/container/weewx)
 for a complete list of available tags.
@@ -227,7 +227,7 @@ for a complete list of available tags.
 
 | Mount point | Purpose                                                                                           |
 | ----------- | ------------------------------------------------------------------------------------------------- |
-| `/data`     | [WeeWX root](https://weewx.com/docs/5.5/usersguide/where/#location-of-weewx-components) directory |
+| `/data`     | [WeeWX root](https://weewx.com/docs/5.6/usersguide/where/#location-of-weewx-components) directory |
 
 ## Building from source ##
 
@@ -235,7 +235,7 @@ Build the image locally using this git repository as the [build context](https:/
 
 ```console
 docker build \
-  --tag ghcr.io/felddy/weewx:5.5.9 \
+  --tag ghcr.io/felddy/weewx:5.6.0 \
   https://github.com/felddy/weewx-docker.git#develop
 ```
 
@@ -258,7 +258,7 @@ To create images that are compatible with other platforms you can use
     docker buildx build \
       --platform linux/amd64 \
       --output type=docker \
-      --tag ghcr.io/felddy/weewx:5.5.9 .
+      --tag ghcr.io/felddy/weewx:5.6.0 .
     ```
 
 ## Contributing ##
