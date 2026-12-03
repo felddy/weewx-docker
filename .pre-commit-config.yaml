@@ -54,7 +54,7 @@ repos:
         args:
           - --strict
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-github-actions
       - id: check-github-workflows
@@ -65,7 +65,7 @@ repos:
         args:
           - -shellcheck=
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.33.0
+    rev: v1.33.1
     hooks:
       - id: zizmor
         args:
@@ -153,7 +153,7 @@ repos:
         args:
           - --py310-plus
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.9
+    rev: 0.13.10
     hooks:
       - id: uv-lock
   - repo: local
@@ -171,7 +171,7 @@ repos:
         files: ^(README\.md|README\.md\.j2|src/version\.txt)$
         pass_filenames: false
   - repo: https://github.com/ansible/ansible-lint
-    rev: v26.11.0
+    rev: v26.11.1
     hooks:
       - id: ansible-lint
         always_run: false
