@@ -34,7 +34,7 @@ permissions: {}
 
 jobs:
   renovate:
-    uses: felddy/reusable-workflows/.github/workflows/renovate.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/renovate.yml@v7
     with:
       dry-run: ${{ inputs.dry-run || false }}
       log-level: ${{ inputs.log-level || 'info' }}
