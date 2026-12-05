@@ -1,8 +1,7 @@
 # Repo-specific layer over the central pre-commit base in
-# felddy/reusable-workflows lint-config/pre-commit-base.yaml. The
-# config-sync workflow (or tools/merge_precommit.py from a
-# reusable-workflows checkout) merges the pair into the generated
-# .pre-commit-config.yaml.
+# felddy/reusable-workflows lint-config/pre-commit-base.yaml. CI merges
+# the pair at run time (common-lint.yml); locally, setup-env renders
+# the merged result to a gitignored .pre-commit-config.yaml.
 ---
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
