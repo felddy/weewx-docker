@@ -18,7 +18,7 @@ permissions: {}
 
 jobs:
   codeql:
-    uses: felddy/reusable-workflows/.github/workflows/codeql-analysis.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/codeql-analysis.yml@v7
     with:
       languages: '["python"]'
     permissions:
