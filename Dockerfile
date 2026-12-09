@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG PYTHON_VERSION=3.15.2
+ARG PYTHON_VERSION=3.15.3
 # Build-stage interpreter; may trail PYTHON_VERSION in patch level until the
 # full image covers every platform in the build matrix (#548) — but never in
 # minor: the venv it builds must match the runtime's lib/pythonX.Y layout and
