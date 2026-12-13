@@ -171,13 +171,18 @@ WeeWX `5.5` release), while the patch number is the container's own
 counter and advances freely with container-only releases
 (release-please is configured with `always-bump-patch`).
 
-When adopting a new upstream WeeWX **minor or major** release, the
-commit that bumps the `weewx` pin in `pyproject.toml` must carry a
-`Release-As: X.Y.0` footer matching the new WeeWX major and minor, so
-the container jumps lines together with WeeWX. Upstream **patch**
-releases need no footer: adopt the pin and let the normal container
-patch release carry it. Never use `feat!`/`fix!` for upstream
-adoptions; majors and minors are reserved for WeeWX itself.
+When adopting a new upstream WeeWX **minor or major** release, first
+merge the Dependabot PR that bumps the `weewx` pin in
+`pyproject.toml` (Dependabot authors that commit, so it cannot carry
+footers). Then push a follow-up commit (`chore: track upstream WeeWX
+X.Y.0`) that sets `src/version.txt`, re-renders the templated docs
+(`./render-docs-update`), and carries a `Release-As: X.Y.0` footer
+matching the new WeeWX major and minor, so the container jumps lines
+together with WeeWX. The footer must survive as a true commit-message
+footer, or release-please will not see it. Upstream **patch** releases
+need no footer: adopt the pin and let the normal container patch
+release carry it. Never use `feat!`/`fix!` for upstream adoptions;
+majors and minors are reserved for WeeWX itself.
 
 ## License ##
 
