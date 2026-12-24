@@ -19,3 +19,17 @@ repos:
         entry: ./render-docs-check
         files: ^(README\.md|README\.md\.j2|src/version\.txt)$
         pass_filenames: false
+      - id: uv-audit
+        # Replaces the base hook to ignore Pillow's GHSA-rr9w-vmjp-9cg9
+        # (CVE-2026-137940, ImageMath integer division/modulo DoS): no
+        # fixed Pillow release exists, and --ignore-until-fixed resumes
+        # failing on its own the moment one ships — mirroring the
+        # container scan's ignore-unfixed policy. Remove this override
+        # when the audit fails again with a fix available.
+        name: uv-audit
+        language: system
+        entry: >-
+          uv audit --preview-features audit
+          --ignore-until-fixed GHSA-rr9w-vmjp-9cg9
+        files: ^uv.lock$
+        pass_filenames: false
